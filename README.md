@@ -80,7 +80,7 @@ Turn awareness into measurable improvements.
 
 ### 🤖 EcoBot AI Advisor
 
-An AI-powered sustainability companion built with Google Gemini.
+An AI-powered sustainability companion using Gemini through OpenRouter.
 
 EcoBot provides:
 
@@ -117,7 +117,7 @@ flowchart LR
     end
 
     subgraph AI
-        H[Google Gemini API]
+        H[OpenRouter API<br/>Gemini 2.5 Flash]
     end
 
     C --> D
@@ -185,7 +185,7 @@ Security is implemented using a defense-in-depth approach.
 
 #### API Key Protection
 
-The Gemini API key is never exposed to the client.
+The OpenRouter API key is never exposed to the client.
 
 - Server-only access
 - Environment variable management
@@ -462,7 +462,7 @@ EcoBot provides:
 | Testing | Vitest |
 | Accessibility Testing | vitest-axe |
 | Property Testing | fast-check |
-| AI Model | Gemini 2.0 Flash |
+| AI Model | Gemini 2.5 Flash via OpenRouter |
 | Deployment | Google Cloud Run |
 
 ---
@@ -507,10 +507,10 @@ Create a `.env` file:
 cp .env.example .env
 ```
 
-Add your Gemini API key:
+Add your OpenRouter API key:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
+OPENROUTER_API_KEY=your_openrouter_api_key_here
 ```
 
 ### Start Development Server
@@ -555,15 +555,15 @@ gcloud run deploy carbone \
   --region asia-south1 \
   --allow-unauthenticated \
   --set-env-vars=NODE_ENV=production \
-  --update-secrets=GEMINI_API_KEY=GEMINI_API_KEY:latest
+  --update-secrets=OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest
 ```
 
 ### Secret Management
 
-Store your Gemini API key securely in Google Secret Manager:
+Store your OpenRouter API key securely in Google Secret Manager under this secret name:
 
 ```text
-GEMINI_API_KEY
+OPENROUTER_API_KEY
 ```
 
 before deploying.

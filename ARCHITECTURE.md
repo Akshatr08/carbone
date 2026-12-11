@@ -27,8 +27,8 @@ graph TD
         UI -->|Sanitized Input| SF
     end
 
-    subgraph External [Google]
-        Gemini[Gemini 2.0 Flash]
+    subgraph External [OpenRouter]
+        Gemini[Gemini 2.5 Flash]
         SF <-->|Prompt + History| Gemini
     end
 ```
@@ -45,7 +45,7 @@ A custom hook wrapping `localStorage`. It manages the list of user activities an
 
 ### 3. The AI Proxy (`src/lib/ecobot.functions.ts`)
 
-A TanStack Server Function that proxies requests to the Gemini API. It enforces:
+A TanStack Server Function that proxies requests to Gemini 2.5 Flash through OpenRouter. It enforces:
 
 - **Rate limiting** via `src/lib/rate-limit.ts`
 - **PII scrubbing** via `src/lib/pii-scrub.ts`

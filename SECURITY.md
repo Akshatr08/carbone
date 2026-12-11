@@ -6,7 +6,7 @@ carbone is a personal CO₂ tracker. The threat surface is small but deliberate:
 
 | Asset             | Threat                                      | Mitigation                                                                  |
 | ----------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
-| `GEMINI_API_KEY`  | Leak to browser, log capture                | Server-only `process.env`, never `VITE_`, never logged                      |
+| `OPENROUTER_API_KEY` | Leak to browser, log capture             | Server-only `process.env`, never `VITE_`, never logged                      |
 | EcoBot endpoint   | Abuse / cost burn                           | In-memory **rate limit** 20 req/min/IP + 24h response cache                 |
 | EcoBot response   | Memory exhaustion / hanging requests        | 10s fetch timeout + 2MB Content-Length guard payload size                   |
 | User chat payload | Sending PII to a third-party model          | `scrubPII()` strips emails, phones, Aadhaar, PAN before egress              |
@@ -17,7 +17,7 @@ carbone is a personal CO₂ tracker. The threat surface is small but deliberate:
 
 ## Header policy (set by `src/start.ts`)
 
-- `Content-Security-Policy` — `default-src 'self'`, allowlisted Google Fonts + Gemini API
+- `Content-Security-Policy` — `default-src 'self'`, allowlisted Google Fonts + OpenRouter API
 - `X-Frame-Options: DENY`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`

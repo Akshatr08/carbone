@@ -115,7 +115,7 @@ export function EcoBot(): JSX.Element {
         </ul>
         <div className="mt-auto pt-4">
           <span className="inline-block rounded-md bg-accent px-2 py-1 text-[10px] uppercase tracking-wider text-muted-foreground">
-            Powered by Gemini
+            Gemini 2.5 Flash via OpenRouter
           </span>
         </div>
       </aside>
