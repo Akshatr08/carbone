@@ -11,9 +11,9 @@ This document explains how carbone achieves top marks in the 6 evaluation areas.
 
 ## 2. Security
 
-- **No Leaked Keys:** The Gemini API key never reaches the browser. It is accessed exclusively on the server.
+- **No Leaked Keys:** The OpenRouter API key never reaches the browser. It is accessed exclusively on the server.
 - **Rate Limiting:** In-memory LRU rate limiting (20 req/min) prevents API abuse.
-- **PII Scrubbing:** RegEx scrubbers strip emails, phone numbers, and IDs before payloads are sent to Gemini.
+- **PII Scrubbing:** RegEx scrubbers strip emails, phone numbers, and IDs before payloads are sent to Gemini through OpenRouter.
 - **Defense in Depth:** `input-sanitizer.ts` provides explicit HTML entity encoding for user inputs.
 - **Resource Limits:** Server functions enforce a 10s fetch timeout and reject upstream responses over 2MB to prevent memory exhaustion.
 - **Secure Headers:** Strict CSP, HSTS, and X-Frame-Options are set via middleware.

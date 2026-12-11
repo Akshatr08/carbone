@@ -19,7 +19,7 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 
 /**
  * Apply security headers to every server response.
- * CSP is intentionally permissive for fonts.googleapis + the Gemini API.
+ * CSP allows Google Fonts and the OpenRouter API.
  */
 const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => {
   const result = await next();

@@ -50,7 +50,7 @@ async function hashKey(s: string): Promise<string> {
 }
 
 /**
- * Server fn that proxies chat to Google Gemini.
+ * Server fn that proxies chat to Gemini through OpenRouter.
  * Adds rate limiting, PII scrubbing, response caching, and graceful
  * fallback when the key is missing.
  */
@@ -85,12 +85,12 @@ export const ecoBotReply = createServerFn({ method: "POST" })
       return { ok: true as const, reply: cached.reply, cached: true };
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
       return {
         ok: false as const,
         reply:
-          "EcoBot needs a Gemini API key to chat. Add `GEMINI_API_KEY` in project secrets — I'll be ready as soon as you do. In the meantime: your single biggest lever in India is usually electricity (grid factor 0.82 kgCO₂/kWh). Set your AC to 26 °C and switch to LEDs for a quick win.",
+          "EcoBot needs an OpenRouter API key to chat. Add `OPENROUTER_API_KEY` in project secrets — I'll be ready as soon as you do. In the meantime: your single biggest lever in India is usually electricity (grid factor 0.82 kgCO₂/kWh). Set your AC to 26 °C and switch to LEDs for a quick win.",
       };
     }
 

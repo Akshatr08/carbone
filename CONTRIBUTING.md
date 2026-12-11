@@ -6,7 +6,7 @@ Ensure you have **Node.js 22+** installed.
 
 ```bash
 npm install
-cp .env.example .env   # add GEMINI_API_KEY for EcoBot
+cp .env.example .env   # add OPENROUTER_API_KEY for EcoBot
 npm run dev
 ```
 
